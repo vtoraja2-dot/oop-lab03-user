@@ -42,13 +42,55 @@ class User:
             raise ValueError("Некорректный возраст должен быть от 1 до 150.")
         self.__age = value
 
+    def check_password_strength(self):
+        pwd = self.__password
+        score = 0
+
+        # Критерии оценки
+        if len(pwd) >= 8: score += 1
+        if any(c.isdigit() for c in pwd): score += 1
+        if any(c.isupper() for c in pwd): score += 1
+        if any(c in "!@#$%^&*()" for c in pwd): score += 1
+
+        if score <= 1:
+            return "Слабый"
+        elif score == 2 or score == 3:
+            return "Средний"
+        else:
+            return "Сильный"
+
+    def display_info(self):
+        print(f"\nПользователь: {self.username}")
+        print(f"   Email: {self._email}")
+        print(f"   Возраст: {self.__age}")
+        print(f"   Пароль (скрыт): {self.password}")
+        print(f"   Надежность пароля: {self.check_password_strength()}")
+
 
 if __name__ == "__main__":
-    print("Класс создан!")
+    print("Тестирование")
+
+    # Создание пользователя с сильным паролем
+    u1 = User("ivan_dev", "ivan@example.com", "SecurePass1!", 25)
+    u1.display_info()
+
+    # Создание пользователя со слабым паролем
+    u2 = User("anna_smith", "anna@test.org", "123456", 30)
+    u2.display_info()
+
+    # Проверка инвариантов (ошибки должны перехватываться)
+    print("\nПроверка инвариантов")
     try:
-        u = User("test_user", "test@example.com", "securePass1!", 25)
-        print(f"Пользователь {u.username} создан.")
-        print(f"Email: {u.email}, Возраст: {u.age}")
-        print(f"Пароль (скрыт): {u.password}")
-    except Exception as e:
-        print(f"Ошибка: {e}")
+        bad_user = User("test", "bad-email", "short", 20)
+    except ValueError as e:
+        print(f"Ошибка email: {e}")
+
+    try:
+        u1.age = -5
+    except ValueError as e:
+        print(f"Ошибка возраста: {e}")
+
+    try:
+        u1.password = "123"
+    except ValueError as e:
+        print(f"Ошибка пароля: {e}")
