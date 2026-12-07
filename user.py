@@ -103,3 +103,15 @@ if __name__ == "__main__":
         u1.password = "123"
     except ValueError as e:
         print(f"Ошибка пароля: {e}")
+
+    print("\nТестирование смены пароля")
+    try:
+        u1.change_password("SecurePass1!", "NewStrongPass99!")
+        print(f"Новая надежность: {u1.check_password_strength()}")
+    except PermissionError as e:
+        print(f"Ошибка: {e}")
+
+    try:
+        u1.change_password("WrongPassword", "SomePass")
+    except PermissionError as e:
+        print(f"Ошибка: {e}")
