@@ -66,6 +66,15 @@ class User:
         print(f"   Пароль (скрыт): {self.password}")
         print(f"   Надежность пароля: {self.check_password_strength()}")
 
+    def change_password(self, old_password, new_password):
+
+        # Проверка старого пароля (сравниваем с приватным полем напрямую)
+        if self.__password != old_password:
+            raise PermissionError("Неверный старый пароль!")
+
+        # Установка нового пароля через сеттер (автоматическая проверка длины >= 6)
+        self.password = new_password
+        print(f"Пароль пользователя '{self.username}' изменен.")
 
 if __name__ == "__main__":
     print("Тестирование")
