@@ -68,16 +68,13 @@ class User:
 
     def change_password(self, old_password, new_password):
 
+        # Проверка старого пароля (сравниваем с приватным полем напрямую)
         if self.__password != old_password:
             raise PermissionError("Неверный старый пароль!")
 
+        # Установка нового пароля через сеттер (автоматическая проверка длины >= 6)
         self.password = new_password
         print(f"Пароль пользователя '{self.username}' изменен.")
-
-    def temporary_debug_method(self):
-
-        print("ЭТОТ МЕТОД ДОЛЖЕН БЫТЬ УДАЛЕН!")
-        return None
 
 if __name__ == "__main__":
     print("Тестирование")
@@ -106,4 +103,3 @@ if __name__ == "__main__":
         u1.password = "123"
     except ValueError as e:
         print(f"Ошибка пароля: {e}")
-
