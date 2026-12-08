@@ -76,6 +76,17 @@ class User:
         self.password = new_password
         print(f"Пароль пользователя '{self.username}' изменен.")
 
+    def is_adult(self):
+        return self.__age >= 18
+
+    def get_status(self):
+        if self.__age < 14:
+            return "Ребёнок"
+        elif self.__age < 18:
+            return "Подросток"
+        else:
+            return "Взрослый"
+
 if __name__ == "__main__":
     print("Тестирование")
 
@@ -84,7 +95,7 @@ if __name__ == "__main__":
     u1.display_info()
 
     # Создание пользователя со слабым паролем
-    u2 = User("anna_smith", "anna@test.org", "123456", 30)
+    u2 = User("borja_smith", "borja@test.org", "123456", 30)
     u2.display_info()
 
     # Проверка инвариантов (ошибки должны перехватываться)
